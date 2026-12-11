@@ -28,6 +28,8 @@ Ce qui change en ligne :
 - **Le CSS est compressé**, et l'outil qui le compresse peut changer l'ordre des lignes d'une règle. Un piège trouvé ainsi : la police Pixelify Sans dessine « fi » d'un seul signe, qui ressemble à un A, et une ligne `font-variant-ligatures: none` l'en empêche. Mais le raccourci `font: 17px/1.4 'Pixelify Sans'…` remet à zéro tous les réglages de la police : compressé, il passait *après* cette ligne et l'effaçait. En ligne, on lisait « DéA : la survie ». La police s'écrit donc maintenant en trois morceaux (`font-family`, `font-size`, `line-height`), que rien ne peut effacer.
 - **Le classement du mode survie, lui, est en ligne**, sur un petit serveur à part (avec les parties enregistrées et le compteur de visites). Il ne part pas avec le site : il se met en ligne sur Vercel (voir « Le classement en ligne »).
 
+**L'image d'aperçu.** Quand on partage le lien du jeu (sur LinkedIn, Discord ou dans un message), le site qui l'affiche lit les balises `og:` en tête de `index.html` : un titre, une phrase et une image. L'image, c'est `public/apercu.jpg` : 1 200 × 630 pixels, le format attendu partout. On y voit le chemin des monstres traverser les trois époques, pixel, cartoon puis voxel, jusqu'au château. Son adresse est écrite en entier (`https://patapain18.github.io/petits-gardiens/apercu.jpg`) : ces sites ne comprennent pas les adresses relatives. Ils gardent aussi l'aperçu en mémoire un moment : une nouvelle image peut mettre du temps à apparaître.
+
 ## Comment on joue
 
 - Sur la carte des époques, choisis un niveau. Gagner un niveau ouvre le suivant. Le premier niveau, « La clairière », est un didacticiel : il explique tout en jouant.
@@ -1156,7 +1158,7 @@ equilibrage.html       l'atelier de l'équilibrage : les niveaux en courbes, ave
 son.html               l'atelier du son : chaque bruitage mesuré dans les trois époques, des situations de jeu rejouées, les recettes à régler
 revoir.html            revoir une partie enregistrée (revoir.html?partie=…)
 visites.html           les visites du site, jour après jour (la page du créateur, reliée à aucune autre)
-public/                copié tel quel sur le site : le manifeste (le jeu installé sur un téléphone) et ses icônes
+public/                copié tel quel sur le site : le manifeste (le jeu installé sur un téléphone), ses icônes, et apercu.jpg (l'image montrée quand on partage le lien)
 src/
 ├── accueil.js         la carte des époques : les mondes, les niveaux, la progression
 ├── accueil.css        son allure (chaque monde dans le style de son époque)
